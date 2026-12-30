@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { ArrowLeft, CreditCard, Lock, Shield, Loader2 } from "lucide-react";
 import type { IntakeState } from "@/app/(pierce)/fight-my-ticket/page";
-import { SITE_CONFIG } from "@/lib/constants";
+import { SITE_CONFIG, GUARANTEE } from "@/lib/constants";
+import { track } from "@/lib/track";
 import { toBase64Payload } from "@/lib/intake-image";
 
 interface PaymentStepProps {
@@ -39,6 +40,7 @@ export default function PaymentStep({
   const [error, setError] = useState<string | null>(null);
 
   const handlePayment = async () => {
+    track("pay_click", { price: state.price, court: state.citation.courtName || "unknown" });
     setIsProcessing(true);
     setError(null);
     setStatusMessage(null);
@@ -183,6 +185,25 @@ export default function PaymentStep({
             Email and phone support
           </li>
         </ul>
+      </div>
+
+      {/* Guarantee */}
+      <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6">
+        <h3 className="mb-1 flex items-center gap-2 font-semibold text-emerald-900">
+          <Shield className="h-5 w-5" />
+          {GUARANTEE.headline}
+        </h3>
+        <p className="text-sm text-emerald-800">
+          {GUARANTEE.short}{" "}
+          <a
+            href={GUARANTEE.agreementHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium underline"
+          >
+            Read the agreement
+          </a>
+        </p>
       </div>
 
       {/* Error Message */}

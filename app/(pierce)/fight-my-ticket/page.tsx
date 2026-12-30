@@ -9,6 +9,7 @@ import CitationReview from "@/components/intake/CitationReview";
 import ContactInfo from "@/components/intake/ContactInfo";
 import PaymentStep from "@/components/intake/PaymentStep";
 import Confirmation from "@/components/intake/Confirmation";
+import { track } from "@/lib/track";
 
 export type IntakeStep = "upload" | "review" | "contact" | "payment" | "confirmation";
 
@@ -181,6 +182,11 @@ function FightMyTicketContent() {
       }
     }
   }, [state]);
+
+  // Funnel measurement: one event each time a step is shown.
+  useEffect(() => {
+    track("intake_step", { step: state.step, site: "pierce" });
+  }, [state.step]);
 
   const updateCitation = (data: Partial<CitationData>) => {
     setState((prev) => ({

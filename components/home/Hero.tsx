@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import TrackedLink from "@/components/ui/TrackedLink";
 import Image from "next/image";
-import { Camera, Phone, Clock } from "lucide-react";
-import { SITE_CONFIG } from "@/lib/constants";
+import { Camera, Phone, ShieldCheck } from "lucide-react";
+import { SITE_CONFIG, GUARANTEE } from "@/lib/constants";
 
 export default function Hero() {
   return (
@@ -12,10 +13,10 @@ export default function Hero() {
         <div className="grid items-center gap-8 py-12 lg:grid-cols-2 lg:gap-12 lg:py-20">
           {/* Content */}
           <div className="text-center lg:text-left">
-            {/* Limited Availability Badge */}
+            {/* Guarantee Badge */}
             <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-white backdrop-blur-sm">
-              <Clock className="h-4 w-4 text-[--warning]" />
-              Limited availability. Fast response.
+              <ShieldCheck className="h-4 w-4 text-[--success]" />
+              Money-back guarantee on traffic tickets
             </div>
 
             {/* Main Headline */}
@@ -23,41 +24,44 @@ export default function Hero() {
               className="mb-4 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl"
               style={{ fontFamily: "var(--font-dm-serif)" }}
             >
-              DUI or Traffic Ticket?
-              <span className="block text-[--success]">Don&apos;t Face the State Alone.</span>
+              Traffic Ticket in Pierce County?
+              <span className="block text-[--success]">
+                Dismissed, or Your Money Back.
+              </span>
             </h1>
 
             {/* Subheadline */}
             <p className="mb-6 text-lg text-gray-300 sm:text-xl">
-              Former public defender with acquittals on several jury trials. I&apos;ve worked
-              on both sides of the system&mdash;now I use that experience to fight for you.
+              One flat fee, $179 to $249 for most tickets. I go to court so
+              you do not have to. {GUARANTEE.short}
             </p>
 
-            {/* Three Pillars - Quick hits */}
+            {/* Quick hits */}
             <div className="mb-8 flex flex-wrap justify-center gap-4 text-sm text-gray-300 lg:justify-start">
               <span className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-[--success]" />
-                Public Defender Experience
+                Sign up in about two minutes
               </span>
               <span className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-[--success]" />
-                Proven Trial Record
+                No court appearance in most cases
               </span>
               <span className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-[--success]" />
-                Knows the System
+                Former public defender
               </span>
             </div>
 
             {/* CTA Buttons */}
             <div className="flex flex-col items-center gap-4 sm:flex-row lg:justify-start">
-              <Link
+              <TrackedLink
                 href="/fight-my-ticket"
+                location="home-hero"
                 className="btn-primary w-full text-lg sm:w-auto"
               >
                 <Camera className="h-5 w-5" />
                 Upload Your Ticket
-              </Link>
+              </TrackedLink>
               <a
                 href={`tel:${SITE_CONFIG.phoneRaw}`}
                 className="btn-secondary w-full text-lg sm:w-auto"
@@ -67,10 +71,16 @@ export default function Hero() {
               </a>
             </div>
 
-            {/* Urgency Note */}
+            {/* DUI route */}
             <p className="mt-6 text-sm text-gray-400">
-              The system is stacked against you. Get someone who&apos;s been on both
-              sides and knows how to win.
+              Charged with a DUI?{" "}
+              <Link
+                href="/dui-defense"
+                className="font-medium text-white underline hover:text-[--success]"
+              >
+                Free consultation
+              </Link>
+              . Early action matters.
             </p>
           </div>
 

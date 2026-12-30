@@ -6,20 +6,25 @@ import {
   Camera,
   Car,
   AlertTriangle,
-  CheckCircle,
   ArrowRight,
-  DollarSign,
+  ShieldCheck,
 } from "lucide-react";
-import { SITE_CONFIG, COURT_PRICING } from "@/lib/constants";
+import {
+  SITE_CONFIG,
+  COURT_PRICING,
+  COURT_PAGES,
+  GUARANTEE,
+} from "@/lib/constants";
+import TrackedLink from "@/components/ui/TrackedLink";
 
 export const metadata: Metadata = {
-  title: "Traffic Ticket Lawyer Tacoma | Pierce County Traffic Defense",
+  title: "Tacoma Traffic Ticket Lawyer | Dismissed or Your Money Back",
   description:
-    "Fight your traffic ticket in Pierce County. Flat fee defense starting at $149. I handle court so you don't miss work.",
+    "Traffic ticket in Tacoma or Pierce County? One flat fee, no court appearance in most cases, and a full refund if your ticket is not dismissed.",
   openGraph: {
     title: "Traffic Ticket Defense | Pierce Defense Law",
     description:
-      "Keep points off your record. Flat fee traffic ticket defense in Pierce County.",
+      "Dismissed, or your money back. Flat fee traffic ticket defense in Pierce County.",
   },
 };
 
@@ -96,22 +101,24 @@ export default function TrafficTicketsPage() {
             className="mb-6 text-3xl font-bold lg:text-5xl"
             style={{ fontFamily: "var(--font-dm-serif)" }}
           >
-            Traffic Ticket Defense
+            Tacoma and Pierce County Traffic Ticket Lawyer
+            <span className="block text-emerald-400">
+              Dismissed, or Your Money Back.
+            </span>
           </h1>
           <p className="mb-8 text-lg text-slate-300 lg:text-xl">
-            Even a simple traffic ticket puts you against the system&mdash;prosecutors,
-            courts, and procedures designed to process convictions quickly. I&apos;ve
-            worked on both sides of that system and know how to fight back. Flat
-            fees. No surprises. I handle court so you don&apos;t miss work.
+            One flat fee. I file the paperwork, get the evidence and appear in
+            court for you, so you do not miss work. {GUARANTEE.short}
           </p>
           <div className="flex flex-col gap-4 sm:flex-row">
-            <Link
+            <TrackedLink
               href="/fight-my-ticket"
+              location="traffic-hero"
               className="btn-primary inline-flex items-center justify-center gap-2 text-lg"
             >
               Fight My Ticket
               <ArrowRight className="h-5 w-5" />
-            </Link>
+            </TrackedLink>
             <a
               href={`tel:${SITE_CONFIG.phoneRaw}`}
               className="btn-secondary inline-flex items-center justify-center gap-2 text-lg"
@@ -120,6 +127,35 @@ export default function TrafficTicketsPage() {
               {SITE_CONFIG.phone}
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* Guarantee */}
+      <section className="bg-emerald-50 px-4 py-12 lg:py-16">
+        <div className="mx-auto max-w-4xl">
+          <h2
+            className="mb-4 flex items-center gap-3 text-2xl font-bold text-slate-900 lg:text-3xl"
+            style={{ fontFamily: "var(--font-dm-serif)" }}
+          >
+            <ShieldCheck className="h-8 w-8 text-emerald-600" />
+            The Money-Back Guarantee
+          </h2>
+          <ul className="space-y-2 text-slate-700">
+            {GUARANTEE.terms.map((term) => (
+              <li key={term} className="flex gap-3">
+                <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-emerald-600" />
+                {term}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm">
+            <a
+              href={GUARANTEE.agreementHref}
+              className="font-medium text-emerald-700 underline"
+            >
+              Read the representation agreement
+            </a>
+          </p>
         </div>
       </section>
 
@@ -253,6 +289,17 @@ export default function TrafficTicketsPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+          <div className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm">
+            {COURT_PAGES.map((c) => (
+              <Link
+                key={c.slug}
+                href={`/traffic-tickets/${c.slug}`}
+                className="font-medium text-emerald-600 hover:underline"
+              >
+                {c.court}
+              </Link>
+            ))}
           </div>
           <p className="mt-4 text-center text-sm text-slate-500">
             Final price depends on violation type.{" "}

@@ -201,6 +201,10 @@ export default function CitationReview({
             This includes everything: court appearances, paperwork, and
             negotiations. No hourly billing. No surprises.
           </p>
+          <p className="mt-2 text-sm font-semibold text-emerald-900">
+            Dismissed, or your money back. If your ticket is not dismissed, I
+            refund the full fee.
+          </p>
         </div>
       )}
 

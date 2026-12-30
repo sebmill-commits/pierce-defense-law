@@ -177,7 +177,10 @@ export default function Footer() {
               constitute legal advice. Contacting Pierce Defense Law does not
               create an attorney-client relationship. Past results do not
               guarantee future outcomes. Every case is different and must be
-              evaluated on its own merits.
+              evaluated on its own merits. The money-back guarantee is a
+              refund of the attorney fee if a covered traffic infraction is
+              not dismissed. It is not a promise of any result. Terms are in
+              the representation agreement.
             </p>
           </div>
         </div>

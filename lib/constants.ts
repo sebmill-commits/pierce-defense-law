@@ -167,3 +167,54 @@ export const SERVICES = [
     priceRange: "Free Consultation",
   },
 ];
+
+// Money-back guarantee (Sebastian, 2026-12-29): dismissal, or a full refund
+// of the attorney fee. The agreement (docs/representation-agreement-source.html
+// section 3A) carries the binding terms - keep this copy in step with it.
+export const GUARANTEE = {
+  headline: "Dismissed, or your money back",
+  short:
+    "If your ticket is not dismissed, I refund the full fee you paid.",
+  terms: [
+    "Applies to civil traffic infractions you hire the firm for through this website.",
+    "If the court does not dismiss the infraction, the firm refunds the full attorney fee you paid.",
+    "Court fines and penalties are set by the court and stay your responsibility.",
+    "Criminal charges, including DUI, are not covered.",
+    "Full terms are in the representation agreement you receive at signup.",
+  ],
+  agreementHref: "/documents/representation-agreement.pdf",
+};
+
+// Court landing pages at /traffic-tickets/<slug>. `court` must be a key of
+// COURT_PRICING so the fee shown matches what the intake form charges.
+export const COURT_PAGES: {
+  slug: string;
+  court: string;
+  place: string;
+}[] = [
+  {
+    slug: "tacoma-municipal-court",
+    court: "Tacoma Municipal Court",
+    place: "Tacoma",
+  },
+  {
+    slug: "pierce-county-district-court",
+    court: "Pierce County District Court",
+    place: "Pierce County",
+  },
+  {
+    slug: "lakewood-municipal-court",
+    court: "Lakewood Municipal Court",
+    place: "Lakewood",
+  },
+  {
+    slug: "puyallup-municipal-court",
+    court: "Puyallup Municipal Court",
+    place: "Puyallup",
+  },
+  {
+    slug: "federal-way-municipal-court",
+    court: "Federal Way Municipal Court",
+    place: "Federal Way",
+  },
+];

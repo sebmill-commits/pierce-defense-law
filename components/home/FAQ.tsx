@@ -5,6 +5,11 @@ import { ChevronDown } from "lucide-react";
 
 const faqs = [
   {
+    question: "What if my ticket is not dismissed?",
+    answer:
+      "You get a full refund of the fee you paid. The guarantee covers civil traffic infractions you sign up for through this website. Court fines stay your responsibility, and criminal charges such as DUI are not covered. The full terms are in the representation agreement.",
+  },
+  {
     question: "Should I talk to a lawyer before my first court date?",
     answer:
       "Yes. Early steps can make a big difference. Deadlines move fast. The sooner you reach out, the more options you have.",
