@@ -4,8 +4,8 @@
 export const SITE_CONFIG = {
   name: "Pierce Defense Law",
   tagline: "Straight talk. Fast action. Trial-tested defense.",
-  phone: "(253) 238-7444",
-  phoneRaw: "+12532387444",
+  phone: "(253) 317-2295",
+  phoneRaw: "+12533172295",
   email: "sebastian@piercedefense.com",
   address: {
     street: "9009 S 19th St, BLDG F",

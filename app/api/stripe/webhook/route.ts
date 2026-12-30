@@ -17,7 +17,7 @@ const BRANDS = {
   PIERCE_DEFENSE_WEBSITE: {
     name: "Pierce Defense Law",
     email: "sebastian@piercedefense.com",
-    phone: "(253) 238-7444",
+    phone: "(253) 317-2295",
     baseUrl: process.env.NEXT_PUBLIC_BASE_URL || "https://piercedefense.com",
   },
 } as const;
